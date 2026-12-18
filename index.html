@@ -802,6 +802,70 @@
     .region-cell .rcount{font-size:24px}
     .region-cell .rstatus{font-size:12.5px}
   }
+
+  /* ---------- Liftoff brand badge: effervescent tablet + lightning ---------- */
+  .liftoff-badge{
+    position:relative;display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;
+    max-width:100%;padding:7px 26px 7px 12px;border-radius:999px;overflow:hidden;
+    background:linear-gradient(115deg,#043d2c 0%,#047857 36%,#10b981 70%,#65a30d 115%);
+    border:2px solid rgba(245,197,66,.92);
+    box-shadow:
+      0 8px 26px rgba(16,185,129,.38),0 3px 10px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.2);
+    vertical-align:middle;white-space:nowrap;
+  }
+  .liftoff-badge::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 46%);
+  }
+  .liftoff-badge::after{
+    content:"";position:absolute;top:-40%;left:12%;width:34%;height:180%;
+    transform:rotate(18deg);pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  }
+  .liftoff-badge svg{
+    position:relative;z-index:1;flex:0 0 auto;
+    width:clamp(38px,2.7vw,48px);height:clamp(38px,2.7vw,48px);
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));
+  }
+  .liftoff-word{
+    position:relative;z-index:1;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:clamp(21px,1.6vw,29px);font-weight:900;font-style:italic;
+    letter-spacing:.13em;line-height:1;color:#ffffff;
+    text-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  .liftoff-divider{
+    position:relative;z-index:1;flex:0 0 auto;width:2px;height:28px;border-radius:2px;
+    background:linear-gradient(180deg,transparent,rgba(254,240,138,.95),transparent);
+  }
+  .liftoff-cn{
+    position:relative;z-index:1;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size:clamp(20px,1.5vw,27px);font-weight:900;letter-spacing:.16em;line-height:1;
+    color:#fef08a;text-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  @media (min-width:1021px){
+    .header-main{flex-wrap:wrap;gap:8px 18px}
+    .header-main h1{flex:0 0 auto}
+  }
+  @media (min-width:1021px) and (max-height:820px){
+    .liftoff-badge{gap:9px;padding:5px 19px 5px 9px;border-width:1.5px}
+    .liftoff-badge svg{width:33px;height:33px}
+    .liftoff-word{font-size:19px}
+    .liftoff-divider{height:21px}
+    .liftoff-cn{font-size:18px}
+  }
+  @media (max-width:1020px){
+    .liftoff-badge{margin:12px 0 4px}
+  }
+  @media (max-width:600px){
+    .liftoff-badge{gap:9px;padding:6px 19px 6px 10px;margin-top:10px}
+    .liftoff-badge svg{width:36px;height:36px}
+    .liftoff-word{font-size:20px;letter-spacing:.1em}
+    .liftoff-divider{height:22px}
+    .liftoff-cn{font-size:19px;letter-spacing:.12em}
+  }
 </style>
 </head>
 <body>
@@ -809,7 +873,37 @@
 <div class="wrap">
   <header>
     <div class="header-main">
-      <h1>P-ONE 總部加碼<span class="liftoff-tag">⚡ LIFTOFF 發泡錠</span></h1>
+      <h1>P-ONE 總部加碼</h1>
+      <span class="liftoff-badge" role="img" aria-label="LIFTOFF 發泡錠">
+        <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="liftoffTablet" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fef9c3"/>
+              <stop offset=".55" stop-color="#fde68a"/>
+              <stop offset="1" stop-color="#f59e0b"/>
+            </linearGradient>
+            <linearGradient id="liftoffBolt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff7cc"/>
+              <stop offset=".55" stop-color="#facc15"/>
+              <stop offset="1" stop-color="#f97316"/>
+            </linearGradient>
+          </defs>
+          <circle cx="38" cy="7" r="3.1" fill="rgba(255,255,255,.9)"/>
+          <circle cx="45.5" cy="13.5" r="2.2" fill="rgba(255,255,255,.75)"/>
+          <circle cx="33" cy="13" r="1.8" fill="rgba(255,255,255,.65)"/>
+          <circle cx="44" cy="21" r="1.5" fill="rgba(255,255,255,.55)"/>
+          <circle cx="21" cy="31" r="16" fill="url(#liftoffTablet)" stroke="#fff7d6" stroke-width="2"/>
+          <circle cx="21" cy="31" r="11.5" fill="none" stroke="rgba(180,83,9,.38)" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <circle cx="14" cy="25" r="1.7" fill="rgba(180,83,9,.35)"/>
+          <circle cx="17" cy="37" r="1.4" fill="rgba(180,83,9,.3)"/>
+          <circle cx="27" cy="39" r="1.2" fill="rgba(180,83,9,.3)"/>
+          <polygon points="28,7 16.5,28 24.5,28 20,45 37,22.5 28.5,22.5"
+            fill="url(#liftoffBolt)" stroke="#92400e" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="liftoff-word">LIFTOFF</span>
+        <span class="liftoff-divider" aria-hidden="true"></span>
+        <span class="liftoff-cn">發泡錠</span>
+      </span>
       <div class="rule"></div>
       <p class="subtitle" id="subtitleBoxes">每場 5 盒發泡錠</p>
       <p class="subtitle2">一次一盒依序揭曉・中獎即排除不重複</p>
