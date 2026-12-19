@@ -1269,7 +1269,7 @@
         <input type="text" id="peopleSearch" placeholder="搜尋姓名、區域或指導教練" autocomplete="off">
       </div>
       <div class="ptable-wrap" id="peopleList"></div>
-      <p class="hint">「排除」者不參與抽獎、也不計入剩餘可抽人數，但會保留在清單中，隨時可按「恢復」；也可按上方「一鍵全部恢復可抽獎」，一次恢復所有已排除者（已中獎者不受影響）。已中獎者不能排除或刪除，如需更動請先重抽該獎項或全部重新抽獎。</p>
+      <p class="hint">「排除」者不參與抽獎、也不計入剩餘可抽人數，但會保留在清單中，隨時可按「恢復」；也可按上方「一鍵全部恢復可抽獎」，一次恢復所有已排除者（已中獎者不受影響）。已中獎者不能排除或刪除；按「重抽此獎項」代表原得獎者不在現場，該次結果作廢且該位夥伴會自動標示「已排除」，之後不能再被抽中，如需取消排除可按「恢復」或「一鍵全部恢復可抽獎」。</p>
     </section>
   </div>
 
@@ -2881,7 +2881,7 @@ function resetAllDraw(){
   if(rolling) return;
   if(Object.keys(state.winners).length===0){ uiBack(); toast("目前還沒有抽出任何獎項"); return; }
   uiClick();
-  confirmModal("全部重新抽獎","確定要清除全部得獎結果、所有人恢復可抽資格，並回到第一個獎項重新抽嗎？參加者名單與獎項設定會保留。","全部重新抽獎",function(){
+  confirmModal("全部重新抽獎","確定要清除全部得獎結果，並回到第一個獎項重新抽嗎？參加者名單與獎項設定會保留；已標示「已排除」者（含重抽時不在現場者）仍維持排除，如需恢復請到參加者名單按「恢復」或「一鍵全部恢復可抽獎」。","全部重新抽獎",function(){
     state.winners={};
     state.currentPrizeId=state.prizes.length?state.prizes[0].id:null;
     drumMode="idle"; lastWin=null;
@@ -2896,12 +2896,15 @@ document.getElementById("redrawBtn").addEventListener("click",function(){
   if(!prize || !state.winners[prize.id]){ uiBack(); toast("目前這個獎項還沒有抽出"); return; }
   uiClick();
   var w=state.winners[prize.id];
-  confirmModal("重抽此獎項","確定要重抽「"+prize.name+"」嗎？原得獎者「"+w.name+"」（"+w.region+"）的中獎結果會被取消，該位夥伴會恢復可抽資格，其他獎項不受影響。","重抽此獎項",function(){
+  confirmModal("重抽此獎項（原得獎者不在現場）","確定要重抽「"+prize.name+"」嗎？重抽代表原得獎者「"+w.name+"」（"+w.region+"）不在現場：這次中獎結果會作廢，該位夥伴會被標示為「已排除」，之後不能再被抽中（可在參加者名單按「恢復」或「一鍵全部恢復可抽獎」取消排除）。其他獎項不受影響。","確定重抽並排除",function(){
     delete state.winners[prize.id];
+    var person=state.participants.filter(function(p){return p.id===w.pid;})[0]
+      || state.participants.filter(function(p){return p.name===w.name&&p.region===w.region;})[0];
+    if(person) person.excluded=true;
     state.currentPrizeId=prize.id;
     drumMode="idle"; lastWin=null;
     save(); renderAll();
-    toast("已取消 "+w.name+" 的「"+prize.name+"」，可以重新滾動抽獎 🔄");
+    toast("已作廢 "+w.name+" 的「"+prize.name+"」並標示已排除（不在現場），可以重新滾動抽獎 🔄");
   });
 });
 document.getElementById("nextPrizeBtn").addEventListener("click",function(){
