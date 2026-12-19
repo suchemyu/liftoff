@@ -1110,10 +1110,287 @@
   .title-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .title-form label.f{color:var(--text);font-size:15px}
   @media (max-width:700px){.title-form{grid-template-columns:1fr}}
+
+  /* ---------- Christmas poster style: deep red + gold ----------
+     Borrowed from the reference poster only as a look: deep-red ground
+     with gold sparkles, holly in the four corners, a big gold-gradient
+     title, white italic subtitle, cream-and-gold voucher-style prize
+     cards with ribbon accents, and red/gold buttons. Colours, borders
+     and shadows only — no sizes or layout change, so the one-screen
+     projection fit and the title's clearance from the top-left close
+     button are exactly as before. No poster wording is used. */
+  :root{
+    --bg:#5c000d; --bg2:#7a0010;
+    --panel:rgba(122,0,16,.82); --panel2:rgba(66,0,8,.9);
+    --line:rgba(245,197,66,.55); --line-soft:rgba(255,224,138,.28);
+    --gold:#f5c542; --gold2:#ffe08a; --gold-deep:#c8912a;
+    --text:#fff8ec; --muted:#ffd9a8; --red:#e63946;
+  }
+  body{
+    background:
+      radial-gradient(1300px 560px at 50% -140px, rgba(255,190,60,.30), transparent 62%),
+      radial-gradient(1000px 760px at 88% 112%, rgba(255,90,60,.16), transparent 62%),
+      radial-gradient(900px 700px at 4% 96%, rgba(20,140,80,.13), transparent 60%),
+      linear-gradient(165deg,#a80018 0%,#7a0010 42%,#4d000a 100%);
+    background-attachment:fixed;
+  }
+  /* gold sparkle field + poster frame, behind all content */
+  .xmas-decor{
+    position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    box-shadow:inset 0 0 0 2px rgba(245,197,66,.5),inset 0 0 120px rgba(40,0,4,.65);
+    background-image:
+      radial-gradient(circle,rgba(255,224,138,.85) 1.6px,transparent 2.4px),
+      radial-gradient(circle,rgba(255,190,80,.55) 1.2px,transparent 2px),
+      radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.8px);
+    background-size:118px 118px,74px 74px,168px 168px;
+    background-position:12px 22px,44px 60px,80px 8px;
+  }
+  .xmas-decor .spark{
+    position:absolute;color:#ffe9a8;line-height:1;
+    text-shadow:0 0 10px rgba(255,200,70,.95),0 0 26px rgba(255,170,40,.6);
+  }
+  .xmas-decor .corner{position:absolute;width:clamp(96px,11vw,168px);height:auto;opacity:.96;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .xmas-decor .c-tl{top:-26px;left:-26px;transform:rotate(-8deg)}
+  .xmas-decor .c-tr{top:-26px;right:-26px;transform:scaleX(-1) rotate(-8deg)}
+  .xmas-decor .c-bl{bottom:-26px;left:-26px;transform:scaleY(-1) rotate(-8deg)}
+  .xmas-decor .c-br{bottom:-26px;right:-26px;transform:scale(-1,-1) rotate(-8deg)}
+  @media (max-width:700px){.xmas-decor .corner{width:84px;opacity:.85}}
+  .wrap{position:relative;z-index:1}
+
+  /* title: big gold gradient with a deep-red outline shadow */
+  h1{
+    background:linear-gradient(180deg,#fffbe8 0%,#ffe9a8 26%,#f7c948 52%,#e08a00 78%,#ffdf8a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(90,0,8,.9)) drop-shadow(0 5px 16px rgba(0,0,0,.5));
+    letter-spacing:.05em;
+  }
+  .subtitle{
+    color:#ffffff;font-style:italic;font-weight:900;letter-spacing:.05em;
+    text-shadow:0 2px 0 rgba(90,0,8,.85),0 4px 14px rgba(0,0,0,.45);
+  }
+  .subtitle2{color:#ffd98a;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .rule{background:linear-gradient(90deg,#ffe08a,rgba(245,197,66,.25) 55%,transparent)}
+
+  /* nav pills: dark red glass, gold active */
+  .pill,.volume-pill{
+    background:rgba(66,0,8,.55);border-color:rgba(255,224,138,.4);color:#fff3da;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .pill:hover{background:rgba(140,10,28,.65)}
+  .pill.active{
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#e0a92e);
+    color:#6d000f;border-color:#fff0b8;box-shadow:0 4px 18px rgba(245,197,66,.45);
+  }
+  .volume-pill .vol-val{color:#ffe08a}
+
+  /* stats: cream voucher cards, red figures */
+  .stat{
+    background:linear-gradient(180deg,#fffdf6,#fff1d2);
+    border:2px solid rgba(200,145,42,.75);
+    box-shadow:0 10px 26px rgba(40,0,4,.4),inset 0 1px 0 #ffffff;
+  }
+  .stat .label{color:#8a5a12;font-weight:800}
+  .stat .value{color:#b3001b}
+  .stat .value small{color:#9a6a1f}
+  .stat .value.gold{color:#b97a00}
+
+  /* main panels: deep red with a gold rim */
+  .card,.mini-card,.panel-card{
+    background:linear-gradient(180deg,rgba(150,8,28,.92),rgba(92,0,13,.96));
+    border:1.5px solid rgba(245,197,66,.65);
+    box-shadow:0 20px 50px rgba(40,0,4,.5),inset 0 1px 0 rgba(255,224,138,.35),0 0 34px rgba(245,197,66,.10);
+  }
+  .badge{
+    background:linear-gradient(180deg,#ffe9a8,#f0b93c);border-color:#fff0b8;color:#6d000f;
+    box-shadow:0 3px 12px rgba(0,0,0,.35);font-weight:900;
+  }
+  .stage-badge-won{background:linear-gradient(180deg,#fff6d8,#ffd968);color:#6d000f;border-color:#ffffff}
+  .prize-name{color:#ffffff;text-shadow:0 3px 0 rgba(90,0,8,.8),0 6px 20px rgba(0,0,0,.45)}
+  .prize-amount{color:#ffe08a;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .demo-note,.alert-box{
+    border-color:rgba(255,224,138,.75);background:rgba(66,0,8,.55);color:#ffe9a8;
+  }
+
+  /* drum: darkest red cylinder, gold centre window */
+  .drum-box{
+    border:1.5px solid rgba(245,197,66,.7);
+    background:
+      radial-gradient(640px 280px at 50% 50%,rgba(255,190,60,.20),transparent 72%),
+      linear-gradient(180deg,#2b0006 0%,#5c000d 24%,#8f0013 50%,#5c000d 76%,#2b0006 100%);
+    box-shadow:inset 0 0 70px rgba(0,0,0,.6),0 0 38px rgba(245,197,66,.16);
+  }
+  .drum-hint{color:#ffd9a8}
+  .drum-item{color:#ffd3c2}
+  .drum-item.center{color:#ffffff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+  .drum-item.winner{color:#ffe08a;text-shadow:0 0 34px rgba(245,197,66,.8)}
+  .drum-item .dmeta{
+    color:#ffe9a8;border-color:rgba(245,197,66,.7);background:rgba(122,0,16,.65);
+  }
+  .drum-item.winner .dmeta{background:rgba(180,20,40,.8);border-color:#ffe08a}
+  .drum-window{
+    border-top-color:#ffd968;border-bottom-color:#ffd968;
+    background:linear-gradient(180deg,rgba(245,197,66,.16),rgba(245,197,66,.05));
+    box-shadow:inset 0 0 30px rgba(245,197,66,.2);
+  }
+  .drum-window::before{border-left-color:#ffd968}
+  .drum-window::after{border-right-color:#ffd968}
+  .win-banner{color:#ffe9a8;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+
+  /* draw button: poster red with a gold rim; stopping state flips to gold */
+  .draw-btn{
+    color:#ffffff;border:2px solid #ffd968;
+    background:linear-gradient(180deg,#ff5a4e,#d90429 52%,#9d0208);
+    box-shadow:0 10px 32px rgba(217,4,41,.55),inset 0 1px 0 rgba(255,255,255,.55);
+    text-shadow:0 2px 6px rgba(90,0,8,.6);
+  }
+  .draw-btn:hover:not(:disabled){box-shadow:0 14px 40px rgba(217,4,41,.65),inset 0 1px 0 rgba(255,255,255,.55)}
+  .draw-btn.extract{
+    color:#6d000f;border-color:#fff0b8;text-shadow:none;
+    background:linear-gradient(180deg,#fff3c4,#f5c542 55%,#e0a92e);
+    box-shadow:0 10px 32px rgba(245,197,66,.6),inset 0 1px 0 #ffffff;
+    animation:pulseGold 1s ease-in-out infinite;
+  }
+  .draw-btn.extract:hover:not(:disabled){box-shadow:0 14px 42px rgba(245,197,66,.75)}
+  @keyframes pulseGold{0%,100%{box-shadow:0 10px 32px rgba(245,197,66,.5)}50%{box-shadow:0 10px 50px rgba(245,197,66,.9)}}
+  @media (prefers-reduced-motion:reduce){.draw-btn.extract{animation:none}}
+
+  /* prize tabs: cream voucher cards; current one wears the red ribbon */
+  .prize-tab{
+    background:linear-gradient(180deg,#fffdf6,#ffedbe);
+    border:2px solid rgba(200,145,42,.7);color:#7a0010;
+    box-shadow:0 8px 20px rgba(40,0,4,.35);
+  }
+  .prize-tab .amt{color:#9a6a1f}
+  .prize-tab.current{
+    background:linear-gradient(180deg,#e5383b,#b3001b);border-color:#ffd968;color:#ffffff;
+    box-shadow:0 10px 26px rgba(179,0,27,.55);
+  }
+  .prize-tab.current .amt{color:#ffe9a8}
+  .prize-tab.done{opacity:.78}
+  .prize-tab.done .amt{color:#047857}
+  .prize-tab.current.done{opacity:1;background:linear-gradient(180deg,#e5383b,#b3001b);color:#ffffff}
+  .prize-tab.current.done .amt{color:#a7f3d0}
+
+  /* winners wall rows + region cells: cream vouchers on the red panel */
+  .winner-row{
+    background:linear-gradient(180deg,#fffdf6,#fff3d2);
+    border:2px solid rgba(200,145,42,.6);
+    box-shadow:0 8px 20px rgba(40,0,4,.3);
+  }
+  .winner-row.filled{background:linear-gradient(180deg,#fff8e0,#ffe9a8);border-color:#e0a92e}
+  .winner-row .pname{color:#7a0010}
+  .winner-row .pamt{color:#9a6a1f}
+  .winner-row .who .wname{color:#c4001d}
+  .winner-row .who .wregion{color:#8a5a12}
+  .winner-row .pending{color:#b0655a}
+  .region-cell{
+    background:linear-gradient(180deg,#fffdf6,#fff1d2);
+    border:2px solid rgba(200,145,42,.6);
+    box-shadow:0 8px 20px rgba(40,0,4,.3);
+  }
+  .region-cell .rname{color:#8a5a12;font-weight:900}
+  .region-cell .rcount{color:#b3001b}
+  .region-cell .rcount small{color:#9a6a1f}
+  .region-cell .rstatus{color:#047857}
+  .region-cell .rstatus.won{color:#b97a00}
+  .region-cell .rstatus.empty{color:#b0655a}
+
+  /* buttons */
+  .btn{
+    background:rgba(66,0,8,.5);border-color:rgba(255,224,138,.45);color:#fff3da;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .btn:hover{background:rgba(150,12,32,.65)}
+  .btn.primary,.btn.green{
+    background:linear-gradient(180deg,#2fbf71,#0b7a43);border-color:#7be2ae;color:#ffffff;
+    text-shadow:0 1px 4px rgba(0,60,30,.5);
+  }
+  .btn.gold{
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#e0a92e);
+    border-color:#fff0b8;color:#6d000f;
+  }
+  .btn.danger,.btn.red-solid{
+    background:linear-gradient(180deg,#ff5a4e,#d90429 55%,#9d0208);
+    border-color:#ffd968;color:#ffffff;
+  }
+  .btn.dark{background:linear-gradient(180deg,#7a0010,#4d000a);border-color:rgba(255,224,138,.55);color:#ffe9a8}
+
+  /* management / settings on the same red-and-gold ground */
+  .subhead,.mini-card h3,.panel-card h2{color:#ffffff}
+  .format-note b{color:#ffe08a}
+  input[type=text],input[type=number],select,textarea{
+    background:rgba(43,0,6,.6);border-color:rgba(255,224,138,.4);color:#fff8ec;
+  }
+  input:focus,select:focus,textarea:focus{border-color:#ffd968}
+  .ptable-wrap,.plist{border-color:rgba(255,224,138,.35)}
+  .ptable th{background:rgba(66,0,8,.75);color:#ffe08a}
+  .ptable th,.ptable td{border-bottom-color:rgba(255,224,138,.16)}
+  .prow{background:rgba(255,255,255,.03);border-bottom-color:rgba(255,224,138,.14)}
+  .tag{border-color:rgba(255,224,138,.4);color:#ffd9a8}
+  .tag.won{background:linear-gradient(180deg,#ffe9a8,#f5c542);border-color:#fff0b8;color:#6d000f}
+  .icon-btn{background:rgba(66,0,8,.5);border-color:rgba(255,224,138,.4);color:#fff3da}
+  .icon-btn:hover{background:rgba(150,12,32,.65)}
+  .prize-card{background:rgba(66,0,8,.45);border-color:rgba(255,224,138,.35)}
+  .prize-card-top .ord{color:#ffe08a}
+  .region-chip{background:rgba(66,0,8,.5);border-color:rgba(255,224,138,.4)}
+  .region-chip .cnt{color:#ffd9a8}
+  .total-line{color:#ffe08a}
+  .modal{
+    background:linear-gradient(180deg,#8f0013,#4d000a);
+    border:1.5px solid rgba(245,197,66,.7);
+  }
+  .modal p{color:#ffd9a8}
+  .modal-mask{background:rgba(40,0,4,.74)}
+  .toast{background:#7a0010;border-color:#ffd968;color:#fff3da}
+  footer{color:#e8b98a}
 </style>
 </head>
 <body class="stage-active">
 <canvas id="confetti"></canvas>
+<div class="xmas-decor" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="hollyCluster">
+        <g stroke="#0b4d2e" stroke-width="2">
+          <ellipse cx="52" cy="30" rx="34" ry="15" fill="#128a4c" transform="rotate(-32 52 30)"/>
+          <ellipse cx="30" cy="56" rx="34" ry="15" fill="#0e7a43" transform="rotate(38 30 56)"/>
+          <ellipse cx="66" cy="62" rx="32" ry="14" fill="#17a35c" transform="rotate(-6 66 62)"/>
+          <ellipse cx="44" cy="84" rx="30" ry="13" fill="#0b6b3a" transform="rotate(64 44 84)"/>
+          <ellipse cx="86" cy="34" rx="28" ry="12" fill="#0e7a43" transform="rotate(24 86 34)"/>
+        </g>
+        <g stroke="#7a0010" stroke-width="1.6">
+          <circle cx="52" cy="52" r="11" fill="#e5383b"/>
+          <circle cx="72" cy="44" r="9" fill="#d90429"/>
+          <circle cx="64" cy="68" r="9.5" fill="#ef233c"/>
+          <circle cx="42" cy="68" r="8" fill="#c4001d"/>
+        </g>
+        <g fill="rgba(255,255,255,.85)">
+          <circle cx="48" cy="48" r="3"/><circle cx="69" cy="41" r="2.4"/>
+          <circle cx="61" cy="64" r="2.6"/><circle cx="39" cy="65" r="2"/>
+        </g>
+        <g fill="#f5c542" stroke="#b97a00" stroke-width="1.6">
+          <path d="M58 86 L34 74 L38 98 Z"/>
+          <path d="M58 86 L82 74 L78 98 Z"/>
+          <circle cx="58" cy="86" r="6" fill="#ffe08a"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+  <svg class="corner c-tl" viewBox="0 0 120 110"><use href="#hollyCluster"/></svg>
+  <svg class="corner c-tr" viewBox="0 0 120 110"><use href="#hollyCluster"/></svg>
+  <svg class="corner c-bl" viewBox="0 0 120 110"><use href="#hollyCluster"/></svg>
+  <svg class="corner c-br" viewBox="0 0 120 110"><use href="#hollyCluster"/></svg>
+  <span class="spark" style="top:9%;left:16%;font-size:22px">✦</span>
+  <span class="spark" style="top:6%;right:20%;font-size:17px">✦</span>
+  <span class="spark" style="top:22%;left:4%;font-size:15px">✦</span>
+  <span class="spark" style="top:30%;right:5%;font-size:21px">✦</span>
+  <span class="spark" style="top:58%;left:3%;font-size:18px">✦</span>
+  <span class="spark" style="top:66%;right:4%;font-size:15px">✦</span>
+  <span class="spark" style="bottom:10%;left:14%;font-size:16px">✦</span>
+  <span class="spark" style="bottom:7%;right:16%;font-size:22px">✦</span>
+</div>
+
 <div class="wrap">
   <header>
     <div class="header-main">
@@ -1956,7 +2233,7 @@ function confetti(){
   var canvas=document.getElementById("confetti");
   var ctx=canvas.getContext("2d");
   canvas.width=window.innerWidth; canvas.height=window.innerHeight;
-  var colors=["#f5c542","#ffe08a","#f59e0b","#ffffff","#34d399"];
+  var colors=["#f5c542","#ffe08a","#e5383b","#ffffff","#17a35c","#ff8fa3"];
   var parts=[];
   for(var i=0;i<180;i++){
     parts.push({
