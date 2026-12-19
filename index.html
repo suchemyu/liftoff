@@ -1781,8 +1781,11 @@ function startSound(){
 /* One gentle tick per name passing the centre window, identical in
    every phase. Density follows the reel speed on its own (denser while
    accelerating, regular at full speed, sparser while decelerating) and
-   the volume only eases up slightly with speed, capped at the same
-   quiet level the deceleration ticks always peaked at. */
+   the volume eases up with speed. Raised ~1.9x (滾動聲音再大聲一點) so
+   the ticks stay clearly audible over venue noise through the whole
+   roll, while staying well under the lock-in ding and celebration and
+   far below the anti-clipping chain's ceiling — louder, still clean,
+   no harsh noise component added. */
 var lastTickSoundAt=0;
 function tickSound(vel,remaining,force){
   if(!state.soundOn) return;
@@ -1790,11 +1793,11 @@ function tickSound(vel,remaining,force){
   if(!force&&now-lastTickSoundAt<40) return;
   lastTickSoundAt=now;
   var speed=Math.max(0,Math.min(1,(vel||0)/16));
-  var v=0.013+0.034*speed;
-  voice({freq:500+speed*230,dur:0.035,vol:v,attack:0.004,
-    filterFreq:1800,reverb:0.03,
+  var v=0.026+0.062*speed;
+  voice({freq:500+speed*230,dur:0.045,vol:v,attack:0.004,
+    filterFreq:1800,reverb:0.05,
     partials:[[1,1,"triangle",0],[2.7,0.16,"sine",0]]});
-  noiseBurst({dur:0.022,vol:v*0.45,filterType:"bandpass",
+  noiseBurst({dur:0.024,vol:v*0.4,filterType:"bandpass",
     freq:1400+speed*500,q:1.2,attack:0.003});
 }
 /* Pressing 抽出得獎者: just a soft low thud marking the press; the same
@@ -1931,8 +1934,8 @@ function previewSound(){
     }
   }
   previewTimers.push(setTimeout(function(){ stopSound(); },Math.round((accelT+sustainT)*1000)));
-  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.05); },Math.round((total-0.95)*1000)));
-  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.06); },Math.round((total-0.45)*1000)));
+  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.085); },Math.round((total-0.95)*1000)));
+  previewTimers.push(setTimeout(function(){ heartbeatSound(0,0.1); },Math.round((total-0.45)*1000)));
   previewTimers.push(setTimeout(function(){ lockSound(); fanfare(true,0.18); },Math.round(total*1000)+120));
   previewTimers.push(setTimeout(stopPreview,Math.round(total*1000)+3100));
 }
@@ -2286,7 +2289,7 @@ function spinFrame(now){
       var hbGap=Math.max(430,remaining*270);
       if(now-spin.lastHeartbeatAt>hbGap){
         spin.lastHeartbeatAt=now;
-        heartbeatSound(0,0.05+(3.4-remaining)*0.008);
+        heartbeatSound(0,0.085+(3.4-remaining)*0.014);
       }
     }
     if(su>=1){
