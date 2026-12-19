@@ -332,7 +332,7 @@ try{
   .table-head input{flex:0 1 340px}
   .table-head .restore-all-btn{flex:0 1 auto;white-space:nowrap;margin-left:auto;padding:12px 20px}
   .ptable-wrap{overflow:auto;border:1px solid var(--line-soft);border-radius:16px;max-height:620px}
-  table.ptable{width:100%;border-collapse:collapse;min-width:760px}
+  table.ptable{width:100%;border-collapse:collapse;min-width:860px}
   .ptable th,.ptable td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}
   .ptable th{color:var(--gold2);font-size:14.5px;background:rgba(0,0,0,.22);position:sticky;top:0;z-index:1}
   .ptable td{font-size:16px}
@@ -515,8 +515,23 @@ try{
   .mini-card{padding:28px;border-radius:22px}
   .mini-card h3{font-size:24px}
   input[type=text],input[type=number],select,textarea{font-size:17px;padding:13px 15px}
-  .ptable th{font-size:16px}
-  .ptable td{font-size:17px;padding:14px 16px}
+  .ptable th{font-size:18px;font-weight:900}
+  .ptable td{font-size:17px;padding:15px 16px}
+  /* participant name / region / coach: 1.4x larger, bold, easy to read */
+  .ptable .pname-cell,.ptable .pregion-cell,.ptable .pcoach-cell{
+    font-size:clamp(18px,2.4vw,24px);font-weight:800;line-height:1.35;white-space:nowrap;
+  }
+  .ptable input[type=text],.ptable select{font-size:20px;font-weight:700}
+  /* status pill + row action buttons: larger, bolder, easy to tap and read */
+  .ptable .status-pill{font-size:19px;padding:6px 16px;white-space:nowrap}
+  .ptable .icon-btn{font-size:19px;font-weight:800;padding:9px 16px;min-height:44px;border-radius:12px}
+  @media (max-width:1020px){table.ptable{min-width:0}}
+  @media (max-width:700px){
+    .ptable th,.ptable td{padding:10px 6px}
+    .ptable .pname-cell,.ptable .pregion-cell,.ptable .pcoach-cell{white-space:normal;word-break:break-word}
+    .ptable .status-pill{font-size:15px;padding:4px 10px}
+    .ptable .icon-btn{font-size:15px;padding:7px 10px;min-height:38px}
+  }
   .format-note,.hint{font-size:15px}
 
   /* shorter projection screens (e.g. 1366×768): compact but still large */
@@ -3343,8 +3358,8 @@ function renderPeople(){
       : '<button type="button" class="icon-btn'+(p.excluded?" restore":"")+'" data-toggle-exclude="'+esc(p.id)+'">'+(p.excluded?"恢復":"排除")+'</button>';
     return '<tr><td class="muted-cell">'+idx+'</td>'+
       '<td class="pname-cell">'+esc(p.name)+'</td>'+
-      '<td>'+esc(p.region)+'</td>'+
-      '<td class="'+(p.coach?"":"muted-cell")+'">'+esc(p.coach||"—")+'</td>'+
+      '<td class="pregion-cell">'+esc(p.region)+'</td>'+
+      '<td class="pcoach-cell'+(p.coach?"":" muted-cell")+'">'+esc(p.coach||"—")+'</td>'+
       '<td>'+status+'</td>'+
       '<td><div class="op-cell">'+toggleBtn+
       '<button type="button" class="icon-btn" data-edit="'+esc(p.id)+'">編輯</button>'+
